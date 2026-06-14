@@ -1,0 +1,74 @@
+# Ignore Visual Studio temporary files, build results, and user-specific files
+.vs/
+.vscode/
+bin/
+obj/
+out/
+
+# Rider
+.idea/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+*_i.c
+*_p.c
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+
+# ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# NuGet
+# Packages folder
+packages/
+*.nupkg
+# The packages folder can be ignored because of PackageReference
+
+# Dotnet artifacts
+artifacts/
+publish/
+
+# ASP.NET temporary
+App_Data/
+
+# User secrets
+secrets.json
+appsettings.Development.json
+
+# SQL Server files
+*.mdf
+*.ldf
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Environment files
+.env
+
+# Ignore launchSettings used by Visual Studio
+launchSettings.json
+**/Properties/launchSettings.json
