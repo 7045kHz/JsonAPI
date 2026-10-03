@@ -84,14 +84,15 @@ public class ActivityRepository : IActivityRepository
 
     public async Task<IEnumerable<ActivityOutputModel>> GetAllActivitiesAsync(CancellationToken cancellationToken = default)
     {
-        const string sql = @"SELECT ActivityId,ActivityName, ProductVersion, RunType, ActivityDescription, Duration, RunParametersJson, OnComplete, OnFail, OnTimeout, OnInaccessible, IsMustRun, IsStopAll, Hash, RawJson, CreatedAt
-FROM dbo.Activities";
-
         using var conn = CreateConnection();
-        var rows = await conn.QueryAsync<ActivityRow>(new CommandDefinition(sql, cancellationToken: cancellationToken));
+        var rows = await conn.QueryAsync<ActivityRow>(new CommandDefinition(
+            "dbo.GetAllActivities",
+            commandType: CommandType.StoredProcedure,
+            cancellationToken: cancellationToken));
 
         var result = rows.Select(r => new ActivityOutputModel
         {
+            ManifestId = r.ManifestId,
             ActivityId = r.ActivityId,
             ActivityName = r.ActivityName,
             ProductVersion = r.ProductVersion,
@@ -141,6 +142,7 @@ FROM dbo.Activities";
 
     private class ActivityRow
     {
+        public int ManifestId { get; set; }
         public int ActivityId { get; set; }
         public string ActivityName { get; set; } = string.Empty;
         public string? ProductVersion { get; set; }

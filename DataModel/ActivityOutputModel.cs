@@ -21,6 +21,11 @@ public class ActivityInsertResult
 
 public class ActivityOutputModel
 {
+    [JsonPropertyName("ManifestId")]
+    public int ManifestId
+    {
+        get; set;
+    }
     [JsonPropertyName("activityId")]
     public int ActivityId { get; set; }
   
